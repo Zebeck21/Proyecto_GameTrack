@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VistaPreliminar")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b4c6a12b07afcf7ab89cd4841788ddab1b69d9e")]
 [assembly: System.Reflection.AssemblyProductAttribute("VistaPreliminar")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VistaPreliminar")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

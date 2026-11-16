@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Alumno\\source\\repos\\VistaPreliminar\\VistaPreliminar.csproj": {}
+    "C:\\Users\\Alumno\\Documents\\GitHub\\Proyecto_GameTrack\\VistaPreliminar\\VistaPreliminar.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Alumno\\source\\repos\\VistaPreliminar\\VistaPreliminar.csproj": {
+    "C:\\Users\\Alumno\\Documents\\GitHub\\Proyecto_GameTrack\\VistaPreliminar\\VistaPreliminar.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Alumno\\source\\repos\\VistaPreliminar\\VistaPreliminar.csproj",
+        "projectUniqueName": "C:\\Users\\Alumno\\Documents\\GitHub\\Proyecto_GameTrack\\VistaPreliminar\\VistaPreliminar.csproj",
         "projectName": "VistaPreliminar",
-        "projectPath": "C:\\Users\\Alumno\\source\\repos\\VistaPreliminar\\VistaPreliminar.csproj",
+        "projectPath": "C:\\Users\\Alumno\\Documents\\GitHub\\Proyecto_GameTrack\\VistaPreliminar\\VistaPreliminar.csproj",
         "packagesPath": "C:\\Users\\Alumno\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Alumno\\source\\repos\\VistaPreliminar\\obj\\",
+        "outputPath": "C:\\Users\\Alumno\\Documents\\GitHub\\Proyecto_GameTrack\\VistaPreliminar\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
