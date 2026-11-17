@@ -1,0 +1,124 @@
+{
+  "juegos": {
+    "g001": {
+      "titulo": "The Legend of Zelda: Breath of the Wild",
+      "genero": "Aventura",
+      "plataforma": "Nintendo Switch",
+      "anio": 2017,
+      "desarrollador": "Nintendo",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Aventura de mundo abierto para explorar Hyrule con total libertad.",
+      "destacado": true,
+      "sumaPuntos": 94,
+      "numVotos": 10
+    },
+    "g002": {
+      "titulo": "Hades",
+      "genero": "Acción",
+      "plataforma": "PC",
+      "anio": 2020,
+      "desarrollador": "Supergiant Games",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Acción roguelike en la que escapas del inframundo griego.",
+      "destacado": true,
+      "sumaPuntos": 45,
+      "numVotos": 5
+    },
+    "g003": {
+      "titulo": "Elden Ring",
+      "genero": "RPG",
+      "plataforma": "PlayStation",
+      "anio": 2022,
+      "desarrollador": "FromSoftware",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "RPG de acción en un enorme mundo abierto lleno de desafíos.",
+      "destacado": true,
+      "sumaPuntos": 88,
+      "numVotos": 10
+    },
+    "g004": {
+      "titulo": "Stardew Valley",
+      "genero": "Simulación",
+      "plataforma": "PC",
+      "anio": 2016,
+      "desarrollador": "ConcernedApe",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Simulador de granja relajante con cultivos, minería y vida de pueblo.",
+      "destacado": false,
+      "sumaPuntos": 36,
+      "numVotos": 4
+    },
+    "g005": {
+      "titulo": "Celeste",
+      "genero": "Plataformas",
+      "plataforma": "Nintendo Switch",
+      "anio": 2018,
+      "desarrollador": "Maddy Makes Games",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Plataformas de precisión sobre escalar una montaña.",
+      "destacado": false,
+      "sumaPuntos": 27,
+      "numVotos": 3
+    },
+    "g006": {
+      "titulo": "Rocket League",
+      "genero": "Deportes",
+      "plataforma": "PC",
+      "anio": 2015,
+      "desarrollador": "Psyonix",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Fútbol con coches propulsados por cohetes.",
+      "destacado": false,
+      "sumaPuntos": 0,
+      "numVotos": 0
+    },
+    "g007": {
+      "titulo": "Forza Horizon 5",
+      "genero": "Carreras",
+      "plataforma": "Xbox",
+      "anio": 2021,
+      "desarrollador": "Playground Games",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Carreras de mundo abierto ambientadas en México.",
+      "destacado": false,
+      "sumaPuntos": 32,
+      "numVotos": 4
+    },
+    "g008": {
+      "titulo": "Resident Evil 4",
+      "genero": "Terror",
+      "plataforma": "PlayStation",
+      "anio": 2023,
+      "desarrollador": "Capcom",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Remake del clásico de terror y acción en un pueblo hostil.",
+      "destacado": false,
+      "sumaPuntos": 18,
+      "numVotos": 2
+    },
+    "g009": {
+      "titulo": "Civilization VI",
+      "genero": "Estrategia",
+      "plataforma": "PC",
+      "anio": 2016,
+      "desarrollador": "Firaxis Games",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Estrategia por turnos para construir un imperio a lo largo de la historia.",
+      "destacado": false,
+      "sumaPuntos": 0,
+      "numVotos": 0
+    },
+    "g010": {
+      "titulo": "Portal 2",
+      "genero": "Puzzle",
+      "plataforma": "PC",
+      "anio": 2011,
+      "desarrollador": "Valve",
+      "caratulaUrl": "https://placehold.co/300x450.png",
+      "descripcion": "Puzles en primera persona con portales y mucho humor.",
+      "destacado": false,
+      "sumaPuntos": 40,
+      "numVotos": 4
+    }
+  }
+}
