@@ -1,0 +1,97 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "juegos": {
+      ".read": "auth != null",
+      "$juegoId": {
+        "sumaPuntos": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "numVotos": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        }
+      }
+    },
+
+    "usuarios": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+
+        "perfil": {
+          "nombre": {
+            ".validate": "newData.isString() && newData.val().trim().length > 0"
+          },
+          "fechaAlta": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+          }
+        },
+
+        "biblioteca": {
+          "$juegoId": {
+            ".validate": "newData.hasChildren(['estado', 'horasTotales', 'fechaAnadido'])",
+            "estado": {
+              ".validate": "newData.isString() && (newData.val() === 'pendiente' || newData.val() === 'en curso' || newData.val() === 'completado')"
+            },
+            "puntuacion": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10"
+            },
+            "horasTotales": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "fechaAnadido": {
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+            },
+            "$otro": {
+              ".validate": false
+            }
+          }
+        },
+
+        "sesiones": {
+          "$sesionId": {
+            ".validate": "newData.hasChildren(['juegoId', 'fecha', 'horas'])",
+            "juegoId": {
+              ".validate": "newData.isString() && newData.val().length > 0"
+            },
+            "fecha": {
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+            },
+            "horas": {
+              ".validate": "newData.isNumber() && newData.val() > 0"
+            },
+            "$otro": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+
+    "resenas": {
+      ".read": "auth != null",
+      "$juegoId": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['texto', 'autorNombre', 'fecha'])",
+          "texto": {
+            ".validate": "newData.isString() && newData.val().trim().length > 0"
+          },
+          "autorNombre": {
+            ".validate": "newData.isString() && newData.val().trim().length > 0"
+          },
+          "fecha": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+          },
+          "$otro": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
