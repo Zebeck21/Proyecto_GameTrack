@@ -7,7 +7,8 @@
         WindowStartupLocation="CenterScreen"
         Background="#080B10"
         Foreground="#EAEAEA"
-        FontFamily="Segoe UI">
+        FontFamily="Segoe UI"
+        WindowState="Maximized">
 
     <Window.Resources>
 
