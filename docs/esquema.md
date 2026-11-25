@@ -37,7 +37,7 @@ GameTrack guarda sus datos en una **Firebase Realtime Database**, que organiza l
 - **Referencias por identificador:** la biblioteca, las sesiones y las reseñas apuntan al juego con su `juegoId`, sin repetir el título.
 - **Datos privados agrupados:** todo lo personal de cada usuario cuelga de `/usuarios/{uid}`, que es el único nodo protegido por las reglas de acceso (solo su dueño puede leerlo y escribirlo).
 - **Datos públicos separados:** el catálogo y las reseñas están fuera de `/usuarios`, para que cualquier usuario autenticado pueda consultarlos.
-- **Fechas:** se guardan como texto en formato `aaaa-mm-dd`.
+- **Fechas:** se guardan como texto en formato `dd-mm-aaaa`.
 
 ## Nodo `/juegos/{juegoId}`: catálogo
 
