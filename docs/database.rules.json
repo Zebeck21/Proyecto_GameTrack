@@ -27,7 +27,7 @@
             ".validate": "newData.isString() && newData.val().trim().length > 0"
           },
           "fechaAlta": {
-            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{2}-[0-9]{2}-[0-9]{4}$/)"
           }
         },
 
@@ -44,7 +44,7 @@
               ".validate": "newData.isNumber() && newData.val() >= 0"
             },
             "fechaAnadido": {
-              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{2}-[0-9]{2}-[0-9]{4}$/)"
             },
             "$otro": {
               ".validate": false
@@ -59,7 +59,7 @@
               ".validate": "newData.isString() && newData.val().length > 0"
             },
             "fecha": {
-              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{2}-[0-9]{2}-[0-9]{4}$/)"
             },
             "horas": {
               ".validate": "newData.isNumber() && newData.val() > 0"
@@ -85,7 +85,7 @@
             ".validate": "newData.isString() && newData.val().trim().length > 0"
           },
           "fecha": {
-            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{2}-[0-9]{2}-[0-9]{4}$/)"
           },
           "$otro": {
             ".validate": false
