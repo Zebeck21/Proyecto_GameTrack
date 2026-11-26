@@ -306,7 +306,7 @@
 
                                             <StackPanel>
 
-                                                <Image Source="{Binding CaratulaUrl}"
+                                                <Image Source="{Binding CaratulaRuta}"
                                                    Height="200"
                                                    Stretch="UniformToFill"/>
 
@@ -378,7 +378,7 @@
                                     <Border Background="#101722" Padding="20" Margin="5">
                                         <StackPanel>
 
-                                            <Image Source="{Binding CaratulaUrl}"
+                                            <Image Source="{Binding CaratulaRuta}"
                                                    Height="220"
                                                    Stretch="UniformToFill"/>
 
@@ -481,6 +481,13 @@
                                    Foreground="#858B96"
                                    Margin="0,0,0,25"/>
 
+                        <!-- Cargando / error (se rellena desde el código) -->
+                        <TextBlock x:Name="EstadisticasEstado"
+                                   Foreground="#D4AF37"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,15"
+                                   Visibility="Collapsed"/>
+
                         <UniformGrid Columns="2">
 
                             <Border Background="#101722"
@@ -489,7 +496,8 @@
                                 <StackPanel>
                                     <TextBlock Text="JUEGOS OBTENIDOS"
                                                Foreground="#858B96"/>
-                                    <TextBlock Text="24"
+                                    <TextBlock x:Name="TxtJuegosObtenidos"
+                                               Text="0"
                                                FontSize="38"
                                                FontWeight="Bold"
                                                Foreground="#D4AF37"/>
@@ -502,7 +510,8 @@
                                 <StackPanel>
                                     <TextBlock Text="COMPLETADOS"
                                                Foreground="#858B96"/>
-                                    <TextBlock Text="12"
+                                    <TextBlock x:Name="TxtCompletados"
+                                               Text="0"
                                                FontSize="38"
                                                FontWeight="Bold"
                                                Foreground="#D4AF37"/>
@@ -515,7 +524,8 @@
                                 <StackPanel>
                                     <TextBlock Text="EN CURSO"
                                                Foreground="#858B96"/>
-                                    <TextBlock Text="8"
+                                    <TextBlock x:Name="TxtEnCurso"
+                                               Text="0"
                                                FontSize="38"
                                                FontWeight="Bold"
                                                Foreground="#D4AF37"/>
@@ -528,7 +538,8 @@
                                 <StackPanel>
                                     <TextBlock Text="HORAS JUGADAS"
                                                Foreground="#858B96"/>
-                                    <TextBlock Text="186 h"
+                                    <TextBlock x:Name="TxtHorasJugadas"
+                                               Text="0 h"
                                                FontSize="38"
                                                FontWeight="Bold"
                                                Foreground="#D4AF37"/>
