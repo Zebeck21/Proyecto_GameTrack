@@ -1,5 +1,4 @@
-﻿
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System;
@@ -22,7 +21,6 @@ namespace VistaPreliminar
             new SolidColorBrush(Color.FromRgb(23, 35, 51));
 
         private readonly string _idToken;
-        private readonly FirebaseService firebaseService;
 
         private readonly JuegoService juegoService;
 
@@ -32,12 +30,10 @@ namespace VistaPreliminar
 
             _idToken = idToken;
 
-            firebaseService = new FirebaseService(idToken);
+            // El token ahora lo gestiona Session/FirebaseService (se renueva solo si caduca)
+            juegoService = new JuegoService();
 
-
-            juegoService = new JuegoService(firebaseService);
-
-            // NUEVO: al abrirse la ventana, se carga el catálogo desde Firebase
+            // Al abrirse la ventana, se carga el catálogo desde Firebase
             Loaded += async (s, e) => await CargarCatalogoAsync();
         }
 
@@ -158,7 +154,7 @@ namespace VistaPreliminar
             }
         }
 
-        // NUEVO: carga el catálogo completo (/juegos) y lo muestra en la página Catálogo
+        // Carga el catálogo completo (/juegos) y lo muestra en la página Catálogo
         private async Task CargarCatalogoAsync()
         {
             CatalogoEstado.Text = "Cargando catálogo...";
@@ -166,19 +162,7 @@ namespace VistaPreliminar
 
             try
             {
-                var datos = await VistaPreliminar.Services.FirebaseService
-                    .GetAsync<Dictionary<string, VistaPreliminar.Models.Juego>>("juegos");
-
-                var juegos = new List<VistaPreliminar.Models.Juego>();
-
-                if (datos != null)
-                {
-                    foreach (var par in datos)
-                    {
-                        par.Value.Id = par.Key;   // la clave (g001, g002...) pasa a ser el Id
-                        juegos.Add(par.Value);
-                    }
-                }
+                List<Juego> juegos = await juegoService.ObtenerTodosLosJuegos();
 
                 juegos = juegos.OrderBy(j => j.Titulo).ToList();
 
@@ -195,7 +179,7 @@ namespace VistaPreliminar
                     CatalogoEstado.Visibility = Visibility.Collapsed;
                 }
             }
-            catch (VistaPreliminar.Services.SesionCaducadaException)
+            catch (SesionCaducadaException)
             {
                 // Sesión caducada: volver a la ventana de acceso
                 LoginWindow login = new LoginWindow();
