@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System;
@@ -23,6 +24,7 @@ namespace VistaPreliminar
         private readonly string _idToken;
 
         private readonly JuegoService juegoService;
+        private readonly BibliotecaService bibliotecaService;
 
         public MainWindow(string idToken)
         {
@@ -32,9 +34,14 @@ namespace VistaPreliminar
 
             // El token ahora lo gestiona Session/FirebaseService (se renueva solo si caduca)
             juegoService = new JuegoService();
+            bibliotecaService = new BibliotecaService();
 
-            // Al abrirse la ventana, se carga el catálogo desde Firebase
-            Loaded += async (s, e) => await CargarCatalogoAsync();
+            // Al abrirse la ventana, se cargan el catálogo y las estadísticas desde Firebase
+            Loaded += async (s, e) =>
+            {
+                await CargarCatalogoAsync();
+                await CargarEstadisticasAsync();
+            };
         }
 
         private void ShowPage(string page)
@@ -113,10 +120,13 @@ namespace VistaPreliminar
             ShowPage("Biblioteca");
         }
 
-        private void BtnEstadisticas_Click(
+        private async void BtnEstadisticas_Click(
             object sender, RoutedEventArgs e)
         {
             ShowPage("Estadisticas");
+
+            // Se recalculan cada vez que se abre la página, para que estén al día
+            await CargarEstadisticasAsync();
         }
 
         private void BtnRegistrar_Click(
@@ -181,17 +191,58 @@ namespace VistaPreliminar
             }
             catch (SesionCaducadaException)
             {
-                // Sesión caducada: volver a la ventana de acceso
-                LoginWindow login = new LoginWindow();
-                Application.Current.MainWindow = login;
-                login.Show();
-                Close();
+                VolverAlLogin();
             }
             catch (Exception ex)
             {
                 CatalogoEstado.Text = "Error: " + ex.Message;
                 CatalogoEstado.Visibility = Visibility.Visible;
             }
+        }
+
+        // Calcula las estadísticas a partir de la biblioteca del usuario (/usuarios/{uid}/biblioteca)
+        private async Task CargarEstadisticasAsync()
+        {
+            EstadisticasEstado.Text = "Cargando estadísticas...";
+            EstadisticasEstado.Visibility = Visibility.Visible;
+
+            try
+            {
+                List<EntradaBiblioteca> biblioteca = await bibliotecaService.ObtenerBiblioteca();
+
+                TxtJuegosObtenidos.Text = biblioteca.Count.ToString();
+                TxtCompletados.Text = biblioteca.Count(b => b.Estado == "completado").ToString();
+                TxtEnCurso.Text = biblioteca.Count(b => b.Estado == "en curso").ToString();
+                TxtHorasJugadas.Text = biblioteca.Sum(b => b.HorasTotales).ToString("0.#") + " h";
+
+                if (biblioteca.Count == 0)
+                {
+                    EstadisticasEstado.Text = "Todavía no tienes juegos en tu biblioteca.";
+                    EstadisticasEstado.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    EstadisticasEstado.Visibility = Visibility.Collapsed;
+                }
+            }
+            catch (SesionCaducadaException)
+            {
+                VolverAlLogin();
+            }
+            catch (Exception ex)
+            {
+                EstadisticasEstado.Text = "Error: " + ex.Message;
+                EstadisticasEstado.Visibility = Visibility.Visible;
+            }
+        }
+
+        // Sesión caducada: volver a la ventana de acceso
+        private void VolverAlLogin()
+        {
+            LoginWindow login = new LoginWindow();
+            Application.Current.MainWindow = login;
+            login.Show();
+            Close();
         }
 
         private void Juego_Click(object sender, RoutedEventArgs e)
