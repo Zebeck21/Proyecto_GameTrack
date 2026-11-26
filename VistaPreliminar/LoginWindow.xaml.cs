@@ -79,8 +79,17 @@ namespace VistaPreliminar
                     MessageBox.Show("¡Login correcto!");
 
                     // 7. Abrir la ventana principal
-                    MainWindow ventana = new MainWindow();
-                    ventana.Show();
+                    using JsonDocument documento =
+                    JsonDocument.Parse(resultado);
+
+                    string idToken = documento.RootElement
+                        .GetProperty("idToken")
+                        .GetString()
+                        ?? throw new Exception("Firebase no devolvió el idToken.");
+
+                    MainWindow mainWindow = new MainWindow(idToken);
+
+                    mainWindow.Show();
 
                     this.Close();
                 }
