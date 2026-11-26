@@ -2,6 +2,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace VistaPreliminar
 {
@@ -16,9 +19,21 @@ namespace VistaPreliminar
         private readonly Brush ActiveBackground =
             new SolidColorBrush(Color.FromRgb(23, 35, 51));
 
-        public MainWindow()
+        private readonly string _idToken;
+        private readonly FirebaseService firebaseService;
+
+        private readonly JuegoService juegoService;
+
+        public MainWindow(string idToken)
         {
             InitializeComponent();
+
+            _idToken = idToken;
+
+            firebaseService = new FirebaseService(idToken);
+
+            
+            juegoService = new JuegoService(firebaseService);
         }
 
         private void ShowPage(string page)
@@ -112,5 +127,32 @@ namespace VistaPreliminar
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
+
+        private async Task CargarJuegosDestacados()
+        {
+            try
+            {
+                List<Juego> juegos =
+                    await juegoService.ObtenerJuegosDestacados();
+
+                ItemsJuegosDestacados.ItemsSource = juegos;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error al cargar los juegos destacados: "
+                    + ex.Message,
+                    "Firebase",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+        private void Juego_Click(object sender, RoutedEventArgs e)
+        {
+
+
+        }
+
     }
 }

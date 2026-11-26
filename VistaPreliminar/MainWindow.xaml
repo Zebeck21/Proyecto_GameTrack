@@ -268,150 +268,70 @@
                 <ScrollViewer x:Name="PageInicio"
                               VerticalScrollBarVisibility="Auto">
 
+
                     <StackPanel>
 
-                        <Border Height="345"
-                                BorderBrush="#263346"
-                                BorderThickness="1"
-                                Background="#101722"
-                                Margin="0,0,0,25">
+                        <TextBlock Text="JUEGOS DESTACADOS"
+                           Foreground="#D4AF37"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Margin="0,0,0,15"/>
 
-                            <Grid>
-                                <Grid.Background>
-                                    <LinearGradientBrush StartPoint="0,0"
-                                                         EndPoint="1,1">
-                                        <GradientStop Color="#101722"
-                                                      Offset="0"/>
-                                        <GradientStop Color="#14243D"
-                                                      Offset="0.65"/>
-                                        <GradientStop Color="#080B10"
-                                                      Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Grid.Background>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Disabled">
 
-                                <StackPanel VerticalAlignment="Center"
-                                            Margin="45">
+                            <ItemsControl x:Name="ItemsJuegosDestacados">
 
-                                    <Border Background="#B8323C"
-                                            Padding="10,5"
-                                            HorizontalAlignment="Left">
-                                        <TextBlock Text="DESTACADO"
-                                                   FontSize="10"
-                                                   FontWeight="Bold"/>
-                                    </Border>
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
 
-                                    <TextBlock Text="JUEGO DEL MES"
-                                               Foreground="#D4AF37"
-                                               FontSize="11"
-                                               Margin="0,20,0,8"
-                                               FontWeight="Bold"/>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
 
-                                    <TextBlock Text="SHADOWS OF"
-                                               FontSize="43"
-                                               FontWeight="Black"/>
+                                        <Button Tag="{Binding}"
+                                            Click="Juego_Click"
+                                            Width="190"
+                                            Height="290"
+                                            Margin="0,0,15,15"
+                                            Background="#101722"
+                                            Foreground="White"
+                                            BorderBrush="#263346"
+                                            BorderThickness="1"
+                                            Padding="10"
+                                            Cursor="Hand">
 
-                                    <TextBlock Text="KAMURO"
-                                               FontSize="46"
-                                               FontWeight="Black"
-                                               Foreground="#D4AF37"/>
+                                            <StackPanel>
 
-                                    <TextBlock Text="Recorre un Tokio fracturado por la tecnología y el honor."
-                                               Foreground="#C3CBD5"
-                                               FontSize="13"
-                                               Margin="0,12,0,5"/>
+                                                <Image Source="{Binding CaratulaUrl}"
+                                                   Height="200"
+                                                   Stretch="UniformToFill"/>
 
-                                    <TextBlock Text="Tu leyenda comienza en las sombras."
-                                               Foreground="#C3CBD5"
-                                               FontSize="13"/>
+                                                <TextBlock Text="{Binding Titulo}"
+                                                   FontWeight="Bold"
+                                                   FontSize="13"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,10,0,5"/>
 
-                                    <StackPanel Orientation="Horizontal"
-                                                Margin="0,25,0,0">
+                                                <TextBlock Text="{Binding Desarrollador}"
+                                                   Foreground="#D4AF37"
+                                                   FontSize="11"/>
 
-                                        <Button Content="+  AÑADIR A BIBLIOTECA"
-                                                Style="{StaticResource GoldButton}"/>
+                                            </StackPanel>
 
-                                        <Button Content="▶  VER DETALLES"
-                                                Margin="12,0"
-                                                Padding="18,12"
-                                                Background="#182536"
-                                                Foreground="White"
-                                                BorderBrush="#B8323C"/>
+                                        </Button>
 
-                                    </StackPanel>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
 
-                        <TextBlock Text="MEJOR VALORADOS  /  TOP RATED"
-                                   Foreground="#D4AF37"
-                                   FontWeight="Bold"
-                                   FontSize="17"
-                                   Margin="0,0,0,15"/>
+                            </ItemsControl>
 
-                        <UniformGrid Columns="3">
-
-                            <Border Background="#101722"
-                                    BorderBrush="#263346"
-                                    BorderThickness="1"
-                                    Margin="0,0,12,0"
-                                    Padding="15">
-                                <StackPanel>
-                                    <TextBlock Text="01"
-                                               Foreground="#D4AF37"
-                                               FontSize="12"/>
-                                    <TextBlock Text="EL CAMINO DEL SAMURÁI"
-                                               FontWeight="Bold"
-                                               Margin="0,10"/>
-                                    <TextBlock Text="RPG · Acción"
-                                               Foreground="#858B96"/>
-                                    <TextBlock Text="★ 9.5 / 10"
-                                               Foreground="#D4AF37"
-                                               Margin="0,12,0,0"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Background="#101722"
-                                    BorderBrush="#263346"
-                                    BorderThickness="1"
-                                    Margin="0,0,12,0"
-                                    Padding="15">
-                                <StackPanel>
-                                    <TextBlock Text="02"
-                                               Foreground="#D4AF37"
-                                               FontSize="12"/>
-                                    <TextBlock Text="NEON TOKYO"
-                                               FontWeight="Bold"
-                                               Margin="0,10"/>
-                                    <TextBlock Text="Acción · Aventura"
-                                               Foreground="#858B96"/>
-                                    <TextBlock Text="★ 9.2 / 10"
-                                               Foreground="#D4AF37"
-                                               Margin="0,12,0,0"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Background="#101722"
-                                    BorderBrush="#263346"
-                                    BorderThickness="1"
-                                    Padding="15">
-                                <StackPanel>
-                                    <TextBlock Text="03"
-                                               Foreground="#D4AF37"
-                                               FontSize="12"/>
-                                    <TextBlock Text="LAST SHOGUN"
-                                               FontWeight="Bold"
-                                               Margin="0,10"/>
-                                    <TextBlock Text="RPG · Fantasía"
-                                               Foreground="#858B96"/>
-                                    <TextBlock Text="★ 9.0 / 10"
-                                               Foreground="#D4AF37"
-                                               Margin="0,12,0,0"/>
-                                </StackPanel>
-                            </Border>
-
-                        </UniformGrid>
+                        </ScrollViewer>
 
                     </StackPanel>
+
                 </ScrollViewer>
 
                 <!-- CATÁLOGO -->
