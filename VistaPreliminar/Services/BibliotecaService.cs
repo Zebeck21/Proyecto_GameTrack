@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using VistaPreliminar.Models;
 
@@ -30,6 +31,30 @@ namespace VistaPreliminar.Services
             }
 
             return lista;
+        }
+
+        // Biblioteca del usuario unida con los datos de cada juego (título), ordenada por título
+        public async Task<List<ItemBiblioteca>> ObtenerItemsBiblioteca()
+        {
+            List<EntradaBiblioteca> entradas = await ObtenerBiblioteca();
+            List<Juego> juegos = await new JuegoService().ObtenerTodosLosJuegos();
+
+            // Se relaciona cada entrada con su juego mediante el id (referencia por identificador)
+            Dictionary<string, Juego> juegosPorId = juegos.ToDictionary(j => j.Id);
+
+            return entradas
+                .Select(e => new ItemBiblioteca
+                {
+                    JuegoId = e.JuegoId,
+                    Titulo = juegosPorId.TryGetValue(e.JuegoId, out Juego? juego)
+                        ? juego.Titulo
+                        : e.JuegoId,
+                    Estado = e.Estado,
+                    HorasTotales = e.HorasTotales,
+                    Puntuacion = e.Puntuacion
+                })
+                .OrderBy(i => i.Titulo)
+                .ToList();
         }
     }
 }

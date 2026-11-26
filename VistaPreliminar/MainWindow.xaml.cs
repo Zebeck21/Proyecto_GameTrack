@@ -36,10 +36,11 @@ namespace VistaPreliminar
             juegoService = new JuegoService();
             bibliotecaService = new BibliotecaService();
 
-            // Al abrirse la ventana, se cargan el catálogo y las estadísticas desde Firebase
+            // Al abrirse la ventana, se cargan catálogo, biblioteca y estadísticas desde Firebase
             Loaded += async (s, e) =>
             {
                 await CargarCatalogoAsync();
+                await CargarBibliotecaAsync();
                 await CargarEstadisticasAsync();
             };
         }
@@ -114,10 +115,13 @@ namespace VistaPreliminar
             ShowPage("Catalogo");
         }
 
-        private void BtnBiblioteca_Click(
+        private async void BtnBiblioteca_Click(
             object sender, RoutedEventArgs e)
         {
             ShowPage("Biblioteca");
+
+            // Se recarga cada vez que se abre la página, para que esté al día
+            await CargarBibliotecaAsync();
         }
 
         private async void BtnEstadisticas_Click(
@@ -197,6 +201,39 @@ namespace VistaPreliminar
             {
                 CatalogoEstado.Text = "Error: " + ex.Message;
                 CatalogoEstado.Visibility = Visibility.Visible;
+            }
+        }
+
+        // Carga la biblioteca del usuario (/usuarios/{uid}/biblioteca) y la muestra en Mi biblioteca
+        private async Task CargarBibliotecaAsync()
+        {
+            BibliotecaEstado.Text = "Cargando biblioteca...";
+            BibliotecaEstado.Visibility = Visibility.Visible;
+
+            try
+            {
+                List<ItemBiblioteca> items = await bibliotecaService.ObtenerItemsBiblioteca();
+
+                ListaBiblioteca.ItemsSource = items;
+
+                if (items.Count == 0)
+                {
+                    BibliotecaEstado.Text = "Todavía no tienes juegos en tu biblioteca.";
+                    BibliotecaEstado.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    BibliotecaEstado.Visibility = Visibility.Collapsed;
+                }
+            }
+            catch (SesionCaducadaException)
+            {
+                VolverAlLogin();
+            }
+            catch (Exception ex)
+            {
+                BibliotecaEstado.Text = "Error: " + ex.Message;
+                BibliotecaEstado.Visibility = Visibility.Visible;
             }
         }
 
