@@ -1,123 +1,65 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Net.Http;
-using System.Text;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using VistaPreliminar.Services;
 
 namespace VistaPreliminar
 {
-    /// <summary>
-    /// Lógica de interacción para LoginWindow.xaml
-    /// </summary>
     public partial class LoginWindow : Window
     {
         public LoginWindow()
         {
             InitializeComponent();
+            TxtCorreo.Focus();
         }
 
-        // Necesario: sustituye esta URL si utilizas otra base de datos Firebase.
-        // Debe terminar en / y no en .json.
-        private const string FirebaseUrl = "https://console.firebase.google.com/project/gametrack-38554/database/gametrack-38554-default-rtdb/data/~2F?hl=es-419";
-
-        private const string FirebaseApiKey = "AIzaSyBmDW3TWMqHmHs8pIearKw_JvgZ_qLzyyk";
-
-        private static readonly HttpClient HttpClient = new HttpClient();
-
-        private async void Login_Click(object sender, RoutedEventArgs e)
+        private async void BtnEntrar_Click(object sender, RoutedEventArgs e)
         {
-            string email = txtEmail.Text.Trim();
-            string contrasena = txtPassword.Password;
+            string correo = TxtCorreo.Text.Trim();
+            string password = TxtPassword.Password;
 
-            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(contrasena))
+            // Validación antes de llamar a Firebase
+            if (correo.Length == 0 || password.Length == 0)
             {
-                MessageBox.Show("Por favor introduzca un email y una contraseña.",
-                    "Error de inicio de sesión",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-
+                MostrarError("Escribe tu correo y tu contraseña.");
                 return;
             }
+
+            if (!correo.Contains("@"))
+            {
+                MostrarError("El correo no tiene un formato válido.");
+                return;
+            }
+
+            // Estado "cargando": se bloquea el botón mientras dura la petición
+            TxtError.Visibility = Visibility.Collapsed;
+            TxtCargando.Visibility = Visibility.Visible;
+            BtnEntrar.IsEnabled = false;
+
             try
             {
-                var usuario = new
-                {
-                    email = email,
-                    password = contrasena,
-                    returnSecureToken = true
-                };
+                await AuthService.LoginAsync(correo, password);
 
-
-
-                string json = JsonSerializer.Serialize(usuario);
-
-                string url =
-                     $"https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={FirebaseApiKey}";
-
-                var contenido = new StringContent(
-                    json,
-                    Encoding.UTF8,
-                    "application/json"
-                );
-
-                HttpResponseMessage respuesta =
-                    await HttpClient.PostAsync(url, contenido);
-
-                string resultado =
-                    await respuesta.Content.ReadAsStringAsync();
-
-                if (respuesta.IsSuccessStatusCode)
-                {
-                    MessageBox.Show("¡Login correcto!");
-
-                    // 7. Abrir la ventana principal
-                    using JsonDocument documento =
-                    JsonDocument.Parse(resultado);
-
-                    string idToken = documento.RootElement
-                        .GetProperty("idToken")
-                        .GetString()
-                        ?? throw new Exception("Firebase no devolvió el idToken.");
-
-                    MainWindow mainWindow = new MainWindow(idToken);
-
-                    mainWindow.Show();
-
-                    this.Close();
-                }
-                else
-                {
-                    using JsonDocument documento =
-                        JsonDocument.Parse(resultado);
-
-                    string error = documento.RootElement
-                        .GetProperty("error")
-                        .GetProperty("message")
-                        .GetString() ?? "Error desconocido";
-
-                    MessageBox.Show("Error de inicio de sesión: " + error);
-                }
-
-
-            }
-            catch (HttpRequestException)
-            {
-                MessageBox.Show("No se pudo conectar con Firebase.");
+                MainWindow principal = new MainWindow();
+                Application.Current.MainWindow = principal;
+                principal.Show();
+                Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ha ocurrido un error: " + ex.Message);
+                MostrarError(ex.Message);
+                TxtPassword.Clear();
             }
-
+            finally
+            {
+                TxtCargando.Visibility = Visibility.Collapsed;
+                BtnEntrar.IsEnabled = true;
+            }
         }
 
+        private void MostrarError(string mensaje)
+        {
+            TxtError.Text = mensaje;
+            TxtError.Visibility = Visibility.Visible;
+        }
     }
 }
