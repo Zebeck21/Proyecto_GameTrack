@@ -28,8 +28,9 @@ namespace VistaPreliminar.Services
             if (!File.Exists(ruta))
             {
                 throw new FileNotFoundException(
-                    "No se encuentra appsettings.json. Copia appsettings.example.json " +
-                    "como appsettings.json y rellena tu ApiKey y DatabaseUrl.");
+    "No se encuentra appsettings.json. Copia appsettings.example.json " +
+    "como appsettings.json y rellena tu ApiKey y DatabaseUrl. " +
+    "Ruta buscada: " + ruta);
             }
 
             using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(ruta));

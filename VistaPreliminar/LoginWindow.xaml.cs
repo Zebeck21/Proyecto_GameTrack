@@ -39,7 +39,7 @@ namespace VistaPreliminar
             {
                 await AuthService.LoginAsync(correo, password);
 
-                MainWindow principal = new MainWindow();
+                MainWindow principal = new MainWindow(Session.IdToken);
                 Application.Current.MainWindow = principal;
                 principal.Show();
                 Close();
