@@ -46,14 +46,6 @@ namespace VistaPreliminar
         {
             List<Juego> juegos = await ObtenerTodosLosJuegos();
 
-            foreach (var juego in juegos)
-            {
-                MessageBox.Show(
-                    $"Título: {juego.Titulo}\n" +
-                    $"Destacado: {juego.Destacado}"
-                );
-            }
-
             return juegos.FindAll(j => j.Destacado);
         }
 
