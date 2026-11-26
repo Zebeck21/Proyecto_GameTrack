@@ -128,6 +128,11 @@ namespace VistaPreliminar
                 MessageBoxImage.Information);
         }
 
+        private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        { 
+            await CargarJuegosDestacados();
+        }
+
         private async Task CargarJuegosDestacados()
         {
             try
