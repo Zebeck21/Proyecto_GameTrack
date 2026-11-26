@@ -9,6 +9,28 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <None Remove="Imagenes-Covers\celeste-cover.jpg" />
+	  <None Remove="Imagenes-Covers\forza-cover.jpg" />
+	  <None Remove="Imagenes-Covers\hades-cover.jpg" />
+	  <None Remove="Imagenes-Covers\portal-2-cover.jpg" />
+	  <None Remove="Imagenes-Covers\resident-4-cover.jpg" />
+	  <None Remove="Imagenes-Covers\rocket-cover.jpg" />
+	  <None Remove="Imagenes-Covers\stardey-valley-cover.jpg" />
+	  <None Remove="Imagenes-Covers\the-legend-of-zelda-breath-of-the-wild.jpg" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Resource Include="Imagenes-Covers\celeste-cover.jpg" />
+	  <Resource Include="Imagenes-Covers\forza-cover.jpg" />
+	  <Resource Include="Imagenes-Covers\hades-cover.jpg" />
+	  <Resource Include="Imagenes-Covers\portal-2-cover.jpg" />
+	  <Resource Include="Imagenes-Covers\resident-4-cover.jpg" />
+	  <Resource Include="Imagenes-Covers\rocket-cover.jpg" />
+	  <Resource Include="Imagenes-Covers\stardey-valley-cover.jpg" />
+	  <Resource Include="Imagenes-Covers\the-legend-of-zelda-breath-of-the-wild.jpg" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<None Update="appsettings.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
