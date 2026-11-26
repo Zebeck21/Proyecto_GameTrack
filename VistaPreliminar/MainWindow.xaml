@@ -419,51 +419,51 @@
                                    Foreground="#858B96"
                                    Margin="0,0,0,20"/>
 
-                        <Border Background="#101722"
-                                Padding="20"
-                                Margin="0,0,0,10">
-                            <StackPanel>
-                                <TextBlock Text="SHADOWS OF KAMURO"
-                                           FontWeight="Bold"
-                                           FontSize="16"/>
-                                <TextBlock Text="24 horas jugadas"
-                                           Foreground="#858B96"
-                                           Margin="0,5"/>
-                                <TextBlock Text="EN CURSO"
-                                           Foreground="#D4AF37"
-                                           FontWeight="Bold"/>
-                            </StackPanel>
-                        </Border>
+                        <!-- Cargando / lista vacía / error (se rellena desde el código) -->
+                        <TextBlock x:Name="BibliotecaEstado"
+                                   Foreground="#D4AF37"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,15"
+                                   Visibility="Collapsed"/>
 
-                        <Border Background="#101722"
-                                Padding="20"
-                                Margin="0,0,0,10">
-                            <StackPanel>
-                                <TextBlock Text="NEON TOKYO"
-                                           FontWeight="Bold"
-                                           FontSize="16"/>
-                                <TextBlock Text="42 horas jugadas"
-                                           Foreground="#858B96"
-                                           Margin="0,5"/>
-                                <TextBlock Text="COMPLETADO"
-                                           Foreground="#D4AF37"
-                                           FontWeight="Bold"/>
-                            </StackPanel>
-                        </Border>
+                        <!-- Lista de juegos de la biblioteca: se rellena con ListaBiblioteca.ItemsSource -->
+                        <ItemsControl x:Name="ListaBiblioteca">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#101722"
+                                            Padding="20"
+                                            Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Titulo}"
+                                                       FontWeight="Bold"
+                                                       FontSize="16"/>
 
-                        <Border Background="#101722" Padding="20">
-                            <StackPanel>
-                                <TextBlock Text="LAST SHOGUN"
-                                           FontWeight="Bold"
-                                           FontSize="16"/>
-                                <TextBlock Text="Sin empezar"
-                                           Foreground="#858B96"
-                                           Margin="0,5"/>
-                                <TextBlock Text="PENDIENTE"
-                                           Foreground="#B8323C"
-                                           FontWeight="Bold"/>
-                            </StackPanel>
-                        </Border>
+                                            <TextBlock Text="{Binding HorasTexto}"
+                                                       Foreground="#858B96"
+                                                       Margin="0,5"/>
+
+                                            <TextBlock Text="{Binding EstadoTexto}"
+                                                       FontWeight="Bold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="#D4AF37"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Estado}" Value="pendiente">
+                                                                <Setter Property="Foreground" Value="#B8323C"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+
+                                            <TextBlock Text="{Binding PuntuacionTexto}"
+                                                       Foreground="#D4AF37"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </ScrollViewer>
 
