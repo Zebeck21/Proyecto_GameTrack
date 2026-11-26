@@ -34,8 +34,11 @@ namespace VistaPreliminar
 
             firebaseService = new FirebaseService(idToken);
 
-            
+
             juegoService = new JuegoService(firebaseService);
+
+            // NUEVO: al abrirse la ventana, se carga el catálogo desde Firebase
+            Loaded += async (s, e) => await CargarCatalogoAsync();
         }
 
         private void ShowPage(string page)
@@ -131,7 +134,7 @@ namespace VistaPreliminar
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
-        { 
+        {
             await CargarJuegosDestacados();
         }
 
@@ -152,6 +155,58 @@ namespace VistaPreliminar
                     "Firebase",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
+            }
+        }
+
+        // NUEVO: carga el catálogo completo (/juegos) y lo muestra en la página Catálogo
+        private async Task CargarCatalogoAsync()
+        {
+            CatalogoEstado.Text = "Cargando catálogo...";
+            CatalogoEstado.Visibility = Visibility.Visible;
+
+            try
+            {
+                var datos = await VistaPreliminar.Services.FirebaseService
+                    .GetAsync<Dictionary<string, VistaPreliminar.Models.Juego>>("juegos");
+
+                var juegos = new List<VistaPreliminar.Models.Juego>();
+
+                if (datos != null)
+                {
+                    foreach (var par in datos)
+                    {
+                        par.Value.Id = par.Key;   // la clave (g001, g002...) pasa a ser el Id
+                        juegos.Add(par.Value);
+                    }
+                }
+
+                juegos = juegos.OrderBy(j => j.Titulo).ToList();
+
+                ListaJuegos.ItemsSource = juegos;
+                CatalogoTotal.Text = juegos.Count + (juegos.Count == 1 ? " juego" : " juegos");
+
+                if (juegos.Count == 0)
+                {
+                    CatalogoEstado.Text = "No hay juegos en el catálogo.";
+                    CatalogoEstado.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    CatalogoEstado.Visibility = Visibility.Collapsed;
+                }
+            }
+            catch (VistaPreliminar.Services.SesionCaducadaException)
+            {
+                // Sesión caducada: volver a la ventana de acceso
+                LoginWindow login = new LoginWindow();
+                Application.Current.MainWindow = login;
+                login.Show();
+                Close();
+            }
+            catch (Exception ex)
+            {
+                CatalogoEstado.Text = "Error: " + ex.Message;
+                CatalogoEstado.Visibility = Visibility.Visible;
             }
         }
 
