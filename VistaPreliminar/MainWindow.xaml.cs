@@ -5,6 +5,8 @@ using System.Windows.Media;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using VistaPreliminar.Models;
+using VistaPreliminar.Services;
 
 namespace VistaPreliminar
 {
