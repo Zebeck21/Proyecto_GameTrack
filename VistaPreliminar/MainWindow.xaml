@@ -8,7 +8,8 @@
         Background="#080B10"
         Foreground="#EAEAEA"
         FontFamily="Segoe UI"
-        WindowState="Maximized">
+        WindowState="Maximized"
+        Loaded="MainWindow_Loaded">
 
     <Window.Resources>
 
