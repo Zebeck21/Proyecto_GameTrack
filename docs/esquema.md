@@ -50,7 +50,7 @@ Catálogo común de videojuegos, con un mínimo de 10 registros de prueba. Lo le
 | `plataforma` | texto | Plataforma, de una lista fija de la aplicación (por ejemplo: PC, PlayStation, Xbox, Nintendo Switch, Móvil). |
 | `anio` | número | Año de lanzamiento. |
 | `desarrollador` | texto | Estudio o empresa que lo desarrolla. |
-| `caratulaUrl` | texto | Enlace a la imagen de la carátula. |
+| `caratulaUrl` | texto | Nombre del archivo de la carátula (por ejemplo `hades-cover.jpg`). La aplicación lo compara con los archivos de la carpeta local `Imagenes-Covers` y, si coincide, muestra esa imagen. La imagen no se guarda en la base de datos. |
 | `descripcion` | texto | Breve descripción del juego. |
 | `destacado` | booleano | Si aparece en los destacados de la pantalla de inicio. |
 | `sumaPuntos` | número | Suma de todas las puntuaciones recibidas. |

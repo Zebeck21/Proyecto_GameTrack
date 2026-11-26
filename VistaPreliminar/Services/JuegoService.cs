@@ -21,6 +21,12 @@ namespace VistaPreliminar.Services
                     if (elemento.Value != null)
                     {
                         elemento.Value.Id = elemento.Key;   // la clave (g001, g002...) pasa a ser el Id
+
+                        // Se comprueba que el nombre guardado en Firebase coincide con un archivo
+                        // de la carpeta Imagenes-Covers; si coincide, se guarda la ruta de la imagen.
+                        elemento.Value.CaratulaRuta =
+                            CaratulaService.ObtenerRuta(elemento.Value.CaratulaUrl);
+
                         juegos.Add(elemento.Value);
                     }
                 }
