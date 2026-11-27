@@ -30,7 +30,7 @@
 
             <StackPanel VerticalAlignment="Center">
 
-                <!-- LOGO -->
+
                 <Border Background="#D4AF37"
                         Width="55" Height="55"
                         CornerRadius="3"
@@ -63,7 +63,7 @@
                            HorizontalAlignment="Center"
                            Margin="0,30,0,25"/>
 
-                <!-- CORREO -->
+
                 <TextBlock Text="CORREO"
                            FontSize="10"
                            FontWeight="Bold"
@@ -78,7 +78,7 @@
                          Padding="10,0"
                          VerticalContentAlignment="Center"/>
 
-                <!-- CONTRASEÑA -->
+
                 <TextBlock Text="CONTRASEÑA"
                            FontSize="10"
                            FontWeight="Bold"
@@ -93,7 +93,6 @@
                              Padding="10,0"
                              VerticalContentAlignment="Center"/>
 
-                <!-- ERROR Y CARGANDO -->
                 <TextBlock x:Name="TxtError"
                            Foreground="#B8323C"
                            FontWeight="Bold"
