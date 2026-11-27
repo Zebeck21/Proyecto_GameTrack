@@ -25,11 +25,12 @@ namespace VistaPreliminar
         private readonly JuegoService juegoService;
         private readonly BibliotecaService bibliotecaService;
 
-        public MainWindow(string idToken)
+        public MainWindow(string idToken, string correo)
         {
             InitializeComponent();
 
             _idToken = idToken;
+            txtNombreUsuario.Text = correo;
 
             // El token ahora lo gestiona Session/FirebaseService (se renueva solo si caduca)
             juegoService = new JuegoService();
