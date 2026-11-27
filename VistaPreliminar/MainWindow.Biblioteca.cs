@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -111,6 +112,11 @@ namespace VistaPreliminar
             CmbJuego.ItemsSource = new List<Juego> { juego };
             CmbJuego.SelectedIndex = 0;
             CmbEstado.SelectedValue = item.Estado;
+            CmbPuntuacion.SelectedValue = item.Puntuacion.HasValue
+                ? item.Puntuacion.Value.ToString("0.#")
+                : "Sin puntuar";
+
+            TxtHoras.Text = item.HorasTotales.ToString("0.##");
 
             TxtDetalleBiblioteca.Text = "Añadido el " + item.FechaAnadido + "\n" + item.HorasTexto;
             if (item.PuntuacionTexto != "")
@@ -164,6 +170,8 @@ namespace VistaPreliminar
             CmbJuego.ItemsSource = disponibles;
             CmbJuego.SelectedIndex = -1;
             CmbEstado.SelectedIndex = -1;
+            CmbPuntuacion.SelectedIndex = 0;
+            TxtHoras.Text = "0";
             TxtDetalleBiblioteca.Text = "";
 
             _modoBiblioteca = "nuevo";
@@ -192,6 +200,34 @@ namespace VistaPreliminar
                 return;
             }
 
+            // Puntuación opcional: "Sin puntuar" = null
+            double? puntuacion = null;
+            if (CmbPuntuacion.SelectedValue is string textoNota && textoNota != "Sin puntuar")
+                puntuacion = double.Parse(textoNota);
+
+            if (puntuacion.HasValue && estado == "pendiente")
+            {
+                MostrarErrorBiblioteca("No puedes puntuar un juego que está pendiente.");
+                return;
+            }
+
+            // Horas totales: número (admite coma o punto), no negativo
+            string textoHoras = TxtHoras.Text.Trim().Replace(',', '.');
+            if (textoHoras == "") textoHoras = "0";
+
+            if (!double.TryParse(textoHoras, NumberStyles.Float, CultureInfo.InvariantCulture, out double horas)
+                || horas < 0 || horas > 100000)
+            {
+                MostrarErrorBiblioteca("Las horas deben ser un número válido (0 o más).");
+                return;
+            }
+
+            if (horas > 0 && estado == "pendiente")
+            {
+                MostrarErrorBiblioteca("Un juego pendiente no puede tener horas jugadas.");
+                return;
+            }
+
             if (_modoBiblioteca == "nuevo")
             {
                 if (CmbJuego.SelectedItem is not Juego juego)
@@ -206,7 +242,7 @@ namespace VistaPreliminar
                     if (await bibliotecaService.ExisteAsync(juego.Id))
                         throw new Exception("Ese juego ya está en tu biblioteca.");
 
-                    await bibliotecaService.AnadirAsync(juego.Id, estado);
+                    await bibliotecaService.AnadirAsync(juego.Id, estado, puntuacion, horas);
                 },
                 "Operación completada: juego añadido a tu biblioteca.");
             }
@@ -219,8 +255,8 @@ namespace VistaPreliminar
                 }
 
                 await EjecutarBibliotecaAsync(
-                    () => bibliotecaService.CambiarEstadoAsync(item.JuegoId, estado),
-                    "Operación completada: estado actualizado.");
+                    () => bibliotecaService.ModificarAsync(item.JuegoId, estado, puntuacion, horas),
+                    "Operación completada: juego actualizado.");
             }
         }
 
@@ -316,6 +352,8 @@ namespace VistaPreliminar
 
             CmbJuego.IsEnabled = libre && _modoBiblioteca == "nuevo";
             CmbEstado.IsEnabled = libre && editando;
+            CmbPuntuacion.IsEnabled = libre && editando;
+            TxtHoras.IsEnabled = libre && editando;
 
             BtnNuevoBib.IsEnabled = libre;
             BtnGuardarBib.IsEnabled = libre && editando;
@@ -327,7 +365,7 @@ namespace VistaPreliminar
             switch (_modoBiblioteca)
             {
                 case "nuevo": TxtModoBiblioteca.Text = "AÑADIR JUEGO"; break;
-                case "editar": TxtModoBiblioteca.Text = "MODIFICAR ESTADO"; break;
+                case "editar": TxtModoBiblioteca.Text = "MODIFICAR JUEGO"; break;
                 case "detalle": TxtModoBiblioteca.Text = "DETALLE"; break;
                 default: TxtModoBiblioteca.Text = "SELECCIONA UN JUEGO"; break;
             }
@@ -341,6 +379,8 @@ namespace VistaPreliminar
 
             CmbJuego.ItemsSource = null;
             CmbEstado.SelectedIndex = -1;
+            CmbPuntuacion.SelectedIndex = -1;
+            TxtHoras.Text = "";
             TxtDetalleBiblioteca.Text = "";
 
             _modoBiblioteca = "ninguno";
