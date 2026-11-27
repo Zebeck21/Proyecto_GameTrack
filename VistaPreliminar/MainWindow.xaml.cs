@@ -256,6 +256,16 @@ namespace VistaPreliminar
         private void Juego_Click(object sender, RoutedEventArgs e)
         {
 
+            if (sender is Button boton &&
+                boton.Tag is Juego juego)
+            {
+                VentanaHija ventana =
+                    new VentanaHija(juego);
+
+                ventana.Owner = this;
+
+                ventana.ShowDialog();
+            }
 
         }
 

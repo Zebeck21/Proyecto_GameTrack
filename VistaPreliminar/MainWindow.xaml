@@ -181,30 +181,11 @@
                         Padding="13">
 
                     <StackPanel>
-                        <TextBlock Text="NIVEL 12"
-                                   Foreground="#D4AF37"
-                                   FontWeight="Bold"/>
 
-                        <TextBlock Text="JAIME HÉCTOR"
+                        <TextBlock x:Name="txtNombreUsuario"
                                    Margin="0,8,0,0"
                                    FontWeight="Bold"
                                    Foreground="White"/>
-
-                        <TextBlock Text="@jaime_gamer"
-                                   Foreground="#858B96"
-                                   FontSize="11"
-                                   Margin="0,3"/>
-
-                        <ProgressBar Value="65"
-                                     Maximum="100"
-                                     Height="5"
-                                     Margin="0,12,0,5"
-                                     Background="#29313C"
-                                     Foreground="#D4AF37"/>
-
-                        <TextBlock Text="650 / 1000 XP"
-                                   FontSize="10"
-                                   Foreground="#858B96"/>
                     </StackPanel>
                 </Border>
 
@@ -237,23 +218,6 @@
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center">
-
-                    <TextBox Width="210"
-                             Height="39"
-                             Text="Buscar juegos..."
-                             Background="#101722"
-                             Foreground="#858B96"
-                             BorderBrush="#263346"
-                             Padding="10"
-                             VerticalContentAlignment="Center"/>
-
-                    <Button Content="🔔"
-                            Width="45"
-                            Height="39"
-                            Margin="12,0"
-                            Background="#101722"
-                            Foreground="White"
-                            BorderBrush="#263346"/>
 
                     <Button Content="+  REGISTRAR PARTIDA"
                             Style="{StaticResource GoldButton}"
@@ -376,32 +340,43 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Background="#101722" Padding="20" Margin="5">
-                                        <StackPanel>
-
-                                            <Image Source="{Binding CaratulaRuta}"
-                                                   Height="220"
-                                                   Stretch="UniformToFill"/>
-
-                                            <TextBlock Text="{Binding Titulo}"
-                                                       FontWeight="Bold"
-                                                       Margin="0,10"/>
-
-                                            <TextBlock Foreground="#858B96">
-                                                <Run Text="{Binding Genero, Mode=OneWay}"/>
-                                                <Run Text=" / "/>
-                                                <Run Text="{Binding Plataforma, Mode=OneWay}"/>
-                                            </TextBlock>
-
-                                            <Button Content="VER JUEGO"
-                                                    Style="{StaticResource GoldButton}"
-                                                    Tag="{Binding Id}"
-                                                    Margin="0,15,0,0"/>
-                                        </StackPanel>
+                                        <Button Tag="{Binding}"
+                                                Click="Juego_Click"
+                                                Width="190"
+                                                Height="290"
+                                                Margin="0,0,15,15"
+                                                Background="#101722"
+                                                Foreground="White"
+                                                BorderBrush="#263346"
+                                                BorderThickness="1"
+                                                Padding="10"
+                                                Cursor="Hand">
+                                            <StackPanel>
+                                                <Image Source="{Binding CaratulaRuta}"
+                                                       Height="220"
+                                                       Stretch="UniformToFill"/>
+                                                <TextBlock Text="{Binding Titulo}"
+                                                           FontWeight="Bold"
+                                                           Margin="0,10"/>
+                                                <TextBlock Foreground="#858B96">
+                                                    <Run Text="{Binding Genero, Mode=OneWay}"/>
+                                                    <Run Text=" / "/>
+                                                    <Run Text="{Binding Plataforma, Mode=OneWay}"/>
+                                                </TextBlock>
+                                                <TextBlock Text="VER JUEGO"
+                                                           Foreground="#D4AF37"
+                                                           FontWeight="Bold"
+                                                           Margin="0,15,0,0"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </Border>
+                                </DataTemplate>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
 
                         </ItemsControl>
+>>>>>>> Jaime
                     </StackPanel>
                 </ScrollViewer>
 
