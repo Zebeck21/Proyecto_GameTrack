@@ -12,10 +12,7 @@ Proyecto de la asignatura **Interfaces** (2º DAM), realizado en pareja por **H�
 - [x] Mi biblioteca: alta, modificación y baja de juegos, con estado, puntuación (1-10) y horas jugadas.
 - [x] Filtro de la biblioteca por estado (pendiente / en curso / completado).
 - [x] Estadísticas del usuario (juegos obtenidos, completados, en curso y horas jugadas).
-- [ ] Registrar partida (sesiones de juego).
-- [ ] Puntuar un juego con escritura condicional (media del catálogo).
 
-> Marca como hechas (`[x]`) las funcionalidades que estén terminadas en la entrega.
 
 ## Tecnologías
 
@@ -39,8 +36,6 @@ VistaPreliminar/
 
 ## Configuración (importante)
 
-Por seguridad, la clave de la API y la URL de la base de datos **no están en el repositorio**. El archivo `appsettings.json` está en `.gitignore`.
-
 1. Crea un archivo `appsettings.json` en la carpeta del proyecto (`VistaPreliminar`) con este contenido:
 
    ```json
@@ -60,9 +55,8 @@ Por seguridad, la clave de la API y la URL de la base de datos **no están en el
 
 1. Clona el repositorio.
 2. Abre la solución con Visual Studio (con la carga de trabajo de escritorio de .NET).
-3. Crea el `appsettings.json` como se explica arriba.
 4. Compila y ejecuta con F5.
-5. Inicia sesión con una de las cuentas de prueba (las credenciales se entregan al profesor por separado, no se publican aquí).
+5. Inicia sesión con una de las cuentas de prueba.
 
 ## Base de datos y seguridad
 
