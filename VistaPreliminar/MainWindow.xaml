@@ -371,12 +371,9 @@
                                         </Button>
                                     </Border>
                                 </DataTemplate>
-                                    </Border>
-                                </DataTemplate>
                             </ItemsControl.ItemTemplate>
 
                         </ItemsControl>
->>>>>>> Jaime
                     </StackPanel>
                 </ScrollViewer>
 
@@ -716,4 +713,3 @@
         </Grid>
     </Grid>
 </Window>
-
