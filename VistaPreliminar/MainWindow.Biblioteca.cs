@@ -10,26 +10,21 @@ using VistaPreliminar.Services;
 
 namespace VistaPreliminar
 {
-    // Parte de MainWindow dedicada a "Mi biblioteca": listar, filtrar, añadir, modificar y eliminar
+
     public partial class MainWindow
     {
         private List<ItemBiblioteca> _itemsBiblioteca = new List<ItemBiblioteca>();
         private List<Juego> _catalogo = new List<Juego>();
 
-        // Modo del formulario: "ninguno", "detalle", "nuevo" o "editar"
+
         private string _modoBiblioteca = "ninguno";
 
-        // Mientras hay una petición en curso se bloquean los botones
+
         private bool _bibliotecaOcupada = false;
 
-        // Evita reaccionar a los cambios de selección hechos desde el código
+
         private bool _ignorarSeleccion = false;
 
-        // ---------------------------------------------------------------
-        // CARGA Y FILTRO
-        // ---------------------------------------------------------------
-
-        // Carga la biblioteca del usuario (/usuarios/{uid}/biblioteca) y la muestra
         private async Task CargarBibliotecaAsync()
         {
             BibliotecaEstado.Text = "Cargando biblioteca...";
@@ -51,7 +46,7 @@ namespace VistaPreliminar
             }
         }
 
-        // Muestra la lista según el filtro de estado elegido y actualiza el total
+
         private void AplicarFiltroBiblioteca()
         {
             string filtro = CmbFiltroBiblioteca.SelectedValue as string ?? "Todos";
@@ -93,10 +88,6 @@ namespace VistaPreliminar
             AplicarFiltroBiblioteca();
         }
 
-        // ---------------------------------------------------------------
-        // SELECCIÓN Y DETALLE
-        // ---------------------------------------------------------------
-
         private void ListaBiblioteca_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_ignorarSeleccion) return;
@@ -105,7 +96,6 @@ namespace VistaPreliminar
 
             OcultarMensajesBiblioteca();
 
-            // El detalle muestra solo el juego seleccionado
             Juego juego = _catalogo.FirstOrDefault(j => j.Id == item.JuegoId)
                           ?? new Juego { Id = item.JuegoId, Titulo = item.Titulo };
 
@@ -126,11 +116,7 @@ namespace VistaPreliminar
             ActualizarControlesBiblioteca();
         }
 
-        // ---------------------------------------------------------------
-        // BOTONES
-        // ---------------------------------------------------------------
 
-        // NUEVO: prepara el formulario para añadir un juego
         private async void BtnNuevoBib_Click(object sender, RoutedEventArgs e)
         {
             OcultarMensajesBiblioteca();
@@ -151,7 +137,7 @@ namespace VistaPreliminar
                 return;
             }
 
-            // Solo se ofrecen los juegos que todavía no están en la biblioteca
+
             List<Juego> disponibles = _catalogo
                 .Where(j => !_itemsBiblioteca.Any(i => i.JuegoId == j.Id))
                 .OrderBy(j => j.Titulo)
@@ -178,7 +164,6 @@ namespace VistaPreliminar
             ActualizarControlesBiblioteca();
         }
 
-        // MODIFICAR: permite cambiar el estado del juego seleccionado
         private void BtnModificarBib_Click(object sender, RoutedEventArgs e)
         {
             if (ListaBiblioteca.SelectedItem is not ItemBiblioteca) return;
@@ -188,19 +173,17 @@ namespace VistaPreliminar
             ActualizarControlesBiblioteca();
         }
 
-        // GUARDAR: valida y guarda (alta o modificación según el modo)
         private async void BtnGuardarBib_Click(object sender, RoutedEventArgs e)
         {
             OcultarMensajesBiblioteca();
 
-            // Validación de campos obligatorios
             if (CmbEstado.SelectedValue is not string estado || string.IsNullOrWhiteSpace(estado))
             {
                 MostrarErrorBiblioteca("Elige un estado.");
                 return;
             }
 
-            // Puntuación opcional: "Sin puntuar" = null
+
             double? puntuacion = null;
             if (CmbPuntuacion.SelectedValue is string textoNota && textoNota != "Sin puntuar")
                 puntuacion = double.Parse(textoNota);
@@ -211,7 +194,7 @@ namespace VistaPreliminar
                 return;
             }
 
-            // Horas totales: número (admite coma o punto), no negativo
+
             string textoHoras = TxtHoras.Text.Trim().Replace(',', '.');
             if (textoHoras == "") textoHoras = "0";
 
@@ -238,7 +221,7 @@ namespace VistaPreliminar
 
                 await EjecutarBibliotecaAsync(async () =>
                 {
-                    // Validación de la relación: el juego no puede estar ya en la biblioteca
+
                     if (await bibliotecaService.ExisteAsync(juego.Id))
                         throw new Exception("Ese juego ya está en tu biblioteca.");
 
@@ -260,7 +243,7 @@ namespace VistaPreliminar
             }
         }
 
-        // ELIMINAR: pide confirmación y borra el juego (y sus sesiones)
+
         private async void BtnEliminarBib_Click(object sender, RoutedEventArgs e)
         {
             OcultarMensajesBiblioteca();
@@ -285,13 +268,12 @@ namespace VistaPreliminar
                 "Operación completada: juego eliminado de tu biblioteca.");
         }
 
-        // LIMPIAR: vacía el formulario y la selección
+
         private void BtnLimpiarBib_Click(object sender, RoutedEventArgs e)
         {
             ReiniciarFormularioBiblioteca(true);
         }
 
-        // ACTUALIZAR: vuelve a leer los datos de Firebase
         private async void BtnActualizarBib_Click(object sender, RoutedEventArgs e)
         {
             OcultarMensajesBiblioteca();
@@ -308,12 +290,6 @@ namespace VistaPreliminar
             MostrarOkBiblioteca("Datos actualizados.");
         }
 
-        // ---------------------------------------------------------------
-        // AYUDAS
-        // ---------------------------------------------------------------
-
-        // Ejecuta una operación contra Firebase: bloquea los botones mientras dura,
-        // recarga los datos al terminar y muestra el resultado
         private async Task EjecutarBibliotecaAsync(Func<Task> operacion, string mensajeOk)
         {
             _bibliotecaOcupada = true;
@@ -344,7 +320,6 @@ namespace VistaPreliminar
             }
         }
 
-        // Activa o desactiva controles según el modo y si hay una petición en curso
         private void ActualizarControlesBiblioteca()
         {
             bool editando = _modoBiblioteca == "nuevo" || _modoBiblioteca == "editar";
