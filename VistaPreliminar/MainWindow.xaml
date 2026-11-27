@@ -406,66 +406,253 @@
                 </ScrollViewer>
 
                 <!-- BIBLIOTECA -->
-                <ScrollViewer x:Name="PageBiblioteca"
-                              Visibility="Collapsed">
-                    <StackPanel>
-                        <TextBlock Text="MI BIBLIOTECA"
-                                   FontSize="25"
-                                   FontWeight="Bold"
-                                   Foreground="#D4AF37"
-                                   Margin="0,15"/>
+                <Grid x:Name="PageBiblioteca"
+                      Visibility="Collapsed">
 
-                        <TextBlock Text="Tus videojuegos y tu progreso"
-                                   Foreground="#858B96"
-                                   Margin="0,0,0,20"/>
+                    <Grid.Resources>
+                        <Style x:Key="DarkButton" TargetType="Button">
+                            <Setter Property="Background" Value="#182536"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="BorderBrush" Value="#263346"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Padding" Value="14,10"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                        </Style>
+
+                        <Style x:Key="EtiquetaCampo" TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#858B96"/>
+                            <Setter Property="FontSize" Value="10"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Margin" Value="0,14,0,5"/>
+                        </Style>
+
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                    </Grid.Resources>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="330"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- LISTA DE LA BIBLIOTECA -->
+                    <Grid Grid.Column="0" Margin="0,0,20,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,15">
+                            <StackPanel>
+                                <TextBlock Text="MI BIBLIOTECA"
+                                           FontSize="25"
+                                           FontWeight="Bold"
+                                           Foreground="#D4AF37"
+                                           Margin="0,0,0,5"/>
+
+                                <TextBlock Text="Tus videojuegos y tu progreso"
+                                           Foreground="#858B96"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom">
+
+                                <TextBlock x:Name="BibliotecaTotal"
+                                           Text="0 juegos"
+                                           Foreground="#858B96"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,15,0"/>
+
+                                <ComboBox x:Name="CmbFiltroBiblioteca"
+                                          Width="130"
+                                          Foreground="Black"
+                                          SelectedValuePath="Content"
+                                          SelectedIndex="0"
+                                          Margin="0,0,10,0"
+                                          SelectionChanged="CmbFiltroBiblioteca_SelectionChanged">
+                                    <ComboBoxItem Content="Todos"/>
+                                    <ComboBoxItem Content="pendiente"/>
+                                    <ComboBoxItem Content="en curso"/>
+                                    <ComboBoxItem Content="completado"/>
+                                </ComboBox>
+
+                                <Button x:Name="BtnActualizarBib"
+                                        Content="ACTUALIZAR"
+                                        Style="{StaticResource DarkButton}"
+                                        Click="BtnActualizarBib_Click"/>
+                            </StackPanel>
+                        </Grid>
 
                         <!-- Cargando / lista vacía / error (se rellena desde el código) -->
                         <TextBlock x:Name="BibliotecaEstado"
+                                   Grid.Row="1"
                                    Foreground="#D4AF37"
                                    FontWeight="Bold"
-                                   Margin="0,0,0,15"
+                                   Margin="0,0,0,10"
                                    Visibility="Collapsed"/>
 
-                        <!-- Lista de juegos de la biblioteca: se rellena con ListaBiblioteca.ItemsSource -->
-                        <ItemsControl x:Name="ListaBiblioteca">
-                            <ItemsControl.ItemTemplate>
+                        <ListBox x:Name="ListaBiblioteca"
+                                 Grid.Row="2"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 SelectionMode="Single"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 SelectionChanged="ListaBiblioteca_SelectionChanged">
+
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Margin" Value="0,0,0,10"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Bd"
+                                                        Background="#101722"
+                                                        BorderBrush="Transparent"
+                                                        BorderThickness="1"
+                                                        Padding="20">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Bd" Property="Background" Value="#172333"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#D4AF37"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+
+                            <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Background="#101722"
-                                            Padding="20"
-                                            Margin="0,0,0,10">
-                                        <StackPanel>
-                                            <TextBlock Text="{Binding Titulo}"
-                                                       FontWeight="Bold"
-                                                       FontSize="16"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Titulo}"
+                                                   FontWeight="Bold"
+                                                   FontSize="16"/>
 
-                                            <TextBlock Text="{Binding HorasTexto}"
-                                                       Foreground="#858B96"
-                                                       Margin="0,5"/>
+                                        <TextBlock Text="{Binding HorasTexto}"
+                                                   Foreground="#858B96"
+                                                   Margin="0,5"/>
 
-                                            <TextBlock Text="{Binding EstadoTexto}"
-                                                       FontWeight="Bold">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Foreground" Value="#D4AF37"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Estado}" Value="pendiente">
-                                                                <Setter Property="Foreground" Value="#B8323C"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
+                                        <TextBlock Text="{Binding EstadoTexto}"
+                                                   FontWeight="Bold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="#D4AF37"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Estado}" Value="pendiente">
+                                                            <Setter Property="Foreground" Value="#B8323C"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
 
-                                            <TextBlock Text="{Binding PuntuacionTexto}"
-                                                       Foreground="#D4AF37"
-                                                       Margin="0,5,0,0"/>
-                                        </StackPanel>
-                                    </Border>
+                                        <TextBlock Text="{Binding PuntuacionTexto}"
+                                                   Foreground="#D4AF37"
+                                                   Margin="0,5,0,0"/>
+                                    </StackPanel>
                                 </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
-                </ScrollViewer>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+
+                    <!-- FORMULARIO: alta, detalle y edición -->
+                    <Border Grid.Column="1"
+                            Background="#101722"
+                            BorderBrush="#263346"
+                            BorderThickness="1"
+                            Padding="20"
+                            VerticalAlignment="Top">
+
+                        <StackPanel>
+
+                            <TextBlock x:Name="TxtModoBiblioteca"
+                                       Text="SELECCIONA UN JUEGO"
+                                       Foreground="#D4AF37"
+                                       FontWeight="Bold"
+                                       FontSize="14"/>
+
+                            <TextBlock Text="JUEGO" Style="{StaticResource EtiquetaCampo}"/>
+                            <ComboBox x:Name="CmbJuego"
+                                      Foreground="Black"
+                                      DisplayMemberPath="Titulo"
+                                      IsEnabled="False"/>
+
+                            <TextBlock Text="ESTADO" Style="{StaticResource EtiquetaCampo}"/>
+                            <ComboBox x:Name="CmbEstado"
+                                      Foreground="Black"
+                                      SelectedValuePath="Content"
+                                      IsEnabled="False">
+                                <ComboBoxItem Content="pendiente"/>
+                                <ComboBoxItem Content="en curso"/>
+                                <ComboBoxItem Content="completado"/>
+                            </ComboBox>
+
+                            <TextBlock x:Name="TxtDetalleBiblioteca"
+                                       Foreground="#858B96"
+                                       TextWrapping="Wrap"
+                                       Margin="0,14,0,0"/>
+
+                            <!-- Errores de validación y operación completada -->
+                            <TextBlock x:Name="BibliotecaError"
+                                       Foreground="#B8323C"
+                                       FontWeight="Bold"
+                                       TextWrapping="Wrap"
+                                       Margin="0,14,0,0"
+                                       Visibility="Collapsed"/>
+
+                            <TextBlock x:Name="BibliotecaOk"
+                                       Foreground="#D4AF37"
+                                       FontWeight="Bold"
+                                       TextWrapping="Wrap"
+                                       Margin="0,14,0,0"
+                                       Visibility="Collapsed"/>
+
+                            <WrapPanel Margin="0,20,0,0">
+                                <Button x:Name="BtnNuevoBib"
+                                        Content="NUEVO"
+                                        Style="{StaticResource GoldButton}"
+                                        Margin="0,0,8,8"
+                                        Click="BtnNuevoBib_Click"/>
+
+                                <Button x:Name="BtnGuardarBib"
+                                        Content="GUARDAR"
+                                        Style="{StaticResource GoldButton}"
+                                        Margin="0,0,8,8"
+                                        Click="BtnGuardarBib_Click"/>
+
+                                <Button x:Name="BtnModificarBib"
+                                        Content="MODIFICAR"
+                                        Style="{StaticResource DarkButton}"
+                                        Margin="0,0,8,8"
+                                        Click="BtnModificarBib_Click"/>
+
+                                <Button x:Name="BtnEliminarBib"
+                                        Content="ELIMINAR"
+                                        Style="{StaticResource DarkButton}"
+                                        Margin="0,0,8,8"
+                                        Click="BtnEliminarBib_Click"/>
+
+                                <Button x:Name="BtnLimpiarBib"
+                                        Content="LIMPIAR"
+                                        Style="{StaticResource DarkButton}"
+                                        Margin="0,0,8,8"
+                                        Click="BtnLimpiarBib_Click"/>
+                            </WrapPanel>
+
+                        </StackPanel>
+                    </Border>
+                </Grid>
 
                 <!-- ESTADÍSTICAS -->
                 <ScrollViewer x:Name="PageEstadisticas"

@@ -1,5 +1,4 @@
-﻿
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System;
@@ -39,6 +38,8 @@ namespace VistaPreliminar
             // Al abrirse la ventana, se cargan catálogo, biblioteca y estadísticas desde Firebase
             Loaded += async (s, e) =>
             {
+                ActualizarControlesBiblioteca();
+
                 await CargarCatalogoAsync();
                 await CargarBibliotecaAsync();
                 await CargarEstadisticasAsync();
@@ -180,6 +181,9 @@ namespace VistaPreliminar
 
                 juegos = juegos.OrderBy(j => j.Titulo).ToList();
 
+                // Se guarda para usarlo en Mi biblioteca (lista de juegos al añadir)
+                _catalogo = juegos;
+
                 ListaJuegos.ItemsSource = juegos;
                 CatalogoTotal.Text = juegos.Count + (juegos.Count == 1 ? " juego" : " juegos");
 
@@ -201,39 +205,6 @@ namespace VistaPreliminar
             {
                 CatalogoEstado.Text = "Error: " + ex.Message;
                 CatalogoEstado.Visibility = Visibility.Visible;
-            }
-        }
-
-        // Carga la biblioteca del usuario (/usuarios/{uid}/biblioteca) y la muestra en Mi biblioteca
-        private async Task CargarBibliotecaAsync()
-        {
-            BibliotecaEstado.Text = "Cargando biblioteca...";
-            BibliotecaEstado.Visibility = Visibility.Visible;
-
-            try
-            {
-                List<ItemBiblioteca> items = await bibliotecaService.ObtenerItemsBiblioteca();
-
-                ListaBiblioteca.ItemsSource = items;
-
-                if (items.Count == 0)
-                {
-                    BibliotecaEstado.Text = "Todavía no tienes juegos en tu biblioteca.";
-                    BibliotecaEstado.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    BibliotecaEstado.Visibility = Visibility.Collapsed;
-                }
-            }
-            catch (SesionCaducadaException)
-            {
-                VolverAlLogin();
-            }
-            catch (Exception ex)
-            {
-                BibliotecaEstado.Text = "Error: " + ex.Message;
-                BibliotecaEstado.Visibility = Visibility.Visible;
             }
         }
 

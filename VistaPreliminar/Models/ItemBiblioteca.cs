@@ -12,6 +12,9 @@ namespace VistaPreliminar.Models
         public double HorasTotales { get; set; }
         public double? Puntuacion { get; set; }
 
+        // Formato dd-mm-aaaa
+        public string FechaAnadido { get; set; } = "";
+
         // Textos ya preparados para la pantalla
         public string EstadoTexto => Estado.ToUpper();
 
