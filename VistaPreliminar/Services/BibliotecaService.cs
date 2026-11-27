@@ -69,22 +69,32 @@ namespace VistaPreliminar.Services
         }
 
         // ALTA: añade un juego a la biblioteca (PATCH sobre la clave = id del juego)
-        public async Task AnadirAsync(string juegoId, string estado)
+        public async Task AnadirAsync(string juegoId, string estado, double? puntuacion, double horas)
         {
-            var datos = new
+            var datos = new Dictionary<string, object?>
             {
-                estado = estado,
-                horasTotales = 0,
-                fechaAnadido = DateTime.Now.ToString("dd-MM-yyyy")
+                ["estado"] = estado,
+                ["horasTotales"] = horas,
+                ["fechaAnadido"] = DateTime.Now.ToString("dd-MM-yyyy")
             };
+
+            // La puntuación es opcional: solo se guarda si el usuario la ha puesto
+            if (puntuacion.HasValue)
+                datos["puntuacion"] = puntuacion.Value;
 
             await FirebaseService.PatchAsync(RutaBiblioteca + "/" + juegoId, datos);
         }
 
-        // MODIFICACIÓN: cambia solo el estado (PATCH modifica únicamente los campos indicados)
-        public async Task CambiarEstadoAsync(string juegoId, string estado)
+        // MODIFICACIÓN: cambia estado y puntuación (PATCH modifica únicamente los campos indicados).
+        // Una puntuación null borra el campo (quita la valoración).
+        public async Task ModificarAsync(string juegoId, string estado, double? puntuacion, double horas)
         {
-            var datos = new { estado = estado };
+            var datos = new Dictionary<string, object?>
+            {
+                ["estado"] = estado,
+                ["puntuacion"] = puntuacion,
+                ["horasTotales"] = horas
+            };
 
             await FirebaseService.PatchAsync(RutaBiblioteca + "/" + juegoId, datos);
         }

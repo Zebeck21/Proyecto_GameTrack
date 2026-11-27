@@ -569,6 +569,31 @@
                                 <ComboBoxItem Content="completado"/>
                             </ComboBox>
 
+                            <TextBlock Text="PUNTUACIÓN (1-10, OPCIONAL)" Style="{StaticResource EtiquetaCampo}"/>
+                            <ComboBox x:Name="CmbPuntuacion"
+                                      Foreground="Black"
+                                      SelectedValuePath="Content"
+                                      IsEnabled="False">
+                                <ComboBoxItem Content="Sin puntuar"/>
+                                <ComboBoxItem Content="1"/>
+                                <ComboBoxItem Content="2"/>
+                                <ComboBoxItem Content="3"/>
+                                <ComboBoxItem Content="4"/>
+                                <ComboBoxItem Content="5"/>
+                                <ComboBoxItem Content="6"/>
+                                <ComboBoxItem Content="7"/>
+                                <ComboBoxItem Content="8"/>
+                                <ComboBoxItem Content="9"/>
+                                <ComboBoxItem Content="10"/>
+                            </ComboBox>
+
+                            <TextBlock Text="HORAS TOTALES JUGADAS" Style="{StaticResource EtiquetaCampo}"/>
+                            <TextBox x:Name="TxtHoras"
+                                     Foreground="Black"
+                                     Padding="4"
+                                     MaxLength="7"
+                                     IsEnabled="False"/>
+
                             <TextBlock x:Name="TxtDetalleBiblioteca"
                                        Foreground="#858B96"
                                        TextWrapping="Wrap"
@@ -624,6 +649,8 @@
                         </StackPanel>
                     </Border>
                 </Grid>
+
+
 
                 <!-- ESTADÍSTICAS -->
                 <ScrollViewer x:Name="PageEstadisticas"
