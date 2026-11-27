@@ -372,7 +372,6 @@
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
-
                         </ItemsControl>
                     </StackPanel>
                 </ScrollViewer>
