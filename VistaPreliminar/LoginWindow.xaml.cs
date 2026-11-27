@@ -17,7 +17,6 @@ namespace VistaPreliminar
             string correo = TxtCorreo.Text.Trim();
             string password = TxtPassword.Password;
 
-            // Validación antes de llamar a Firebase
             if (correo.Length == 0 || password.Length == 0)
             {
                 MostrarError("Escribe tu correo y tu contraseña.");
@@ -30,7 +29,7 @@ namespace VistaPreliminar
                 return;
             }
 
-            // Estado "cargando": se bloquea el botón mientras dura la petición
+
             TxtError.Visibility = Visibility.Collapsed;
             TxtCargando.Visibility = Visibility.Visible;
             BtnEntrar.IsEnabled = false;

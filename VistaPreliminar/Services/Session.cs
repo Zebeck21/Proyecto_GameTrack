@@ -2,7 +2,7 @@
 
 namespace VistaPreliminar.Services
 {
-    // Guarda la sesión del usuario SOLO en memoria. La contraseña nunca se guarda.
+
     public static class Session
     {
         public static string IdToken { get; set; } = "";
@@ -13,7 +13,7 @@ namespace VistaPreliminar.Services
 
         public static bool EstaIniciada => !string.IsNullOrEmpty(IdToken);
 
-        // Se considera caducada 1 minuto antes, para no usar un token justo al límite.
+
         public static bool HaCaducado => DateTime.UtcNow >= Expira.AddMinutes(-1);
 
         public static void Limpiar()

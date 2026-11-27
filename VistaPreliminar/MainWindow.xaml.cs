@@ -32,11 +32,9 @@ namespace VistaPreliminar
             _idToken = idToken;
             txtNombreUsuario.Text = correo;
 
-            // El token ahora lo gestiona Session/FirebaseService (se renueva solo si caduca)
             juegoService = new JuegoService();
             bibliotecaService = new BibliotecaService();
 
-            // Al abrirse la ventana, se cargan catálogo, biblioteca y estadísticas desde Firebase
             Loaded += async (s, e) =>
             {
                 ActualizarControlesBiblioteca();
@@ -47,56 +45,15 @@ namespace VistaPreliminar
             };
         }
 
-        private void ShowPage(string page)
+        private void ocultarPantallas()
         {
-            // Ocultar todas las páginas
+
             PageInicio.Visibility = Visibility.Collapsed;
             PageCatalogo.Visibility = Visibility.Collapsed;
             PageBiblioteca.Visibility = Visibility.Collapsed;
             PageEstadisticas.Visibility = Visibility.Collapsed;
 
-            // Desactivar todos los botones
-            Button[] buttons =
-            {
-                BtnInicio,
-                BtnCatalogo,
-                BtnBiblioteca,
-                BtnEstadisticas
-            };
-
-            foreach (Button button in buttons)
-            {
-                button.Background = Brushes.Transparent;
-                button.Foreground = Muted;
-            }
-
-            // Mostrar la página seleccionada
-            switch (page)
-            {
-                case "Inicio":
-                    PageInicio.Visibility = Visibility.Visible;
-                    PageTitle.Text = "INICIO";
-                    ActivateButton(BtnInicio);
-                    break;
-
-                case "Catalogo":
-                    PageCatalogo.Visibility = Visibility.Visible;
-                    PageTitle.Text = "CATÁLOGO";
-                    ActivateButton(BtnCatalogo);
-                    break;
-
-                case "Biblioteca":
-                    PageBiblioteca.Visibility = Visibility.Visible;
-                    PageTitle.Text = "MI BIBLIOTECA";
-                    ActivateButton(BtnBiblioteca);
-                    break;
-
-                case "Estadisticas":
-                    PageEstadisticas.Visibility = Visibility.Visible;
-                    PageTitle.Text = "ESTADÍSTICAS";
-                    ActivateButton(BtnEstadisticas);
-                    break;
-            }
+           
         }
 
         private void ActivateButton(Button button)
@@ -108,30 +65,32 @@ namespace VistaPreliminar
         private void BtnInicio_Click(
             object sender, RoutedEventArgs e)
         {
-            ShowPage("Inicio");
+            ocultarPantallas();
+            PageInicio.Visibility = Visibility.Visible;
         }
 
         private void BtnCatalogo_Click(
             object sender, RoutedEventArgs e)
         {
-            ShowPage("Catalogo");
+            ocultarPantallas();
+            PageCatalogo.Visibility = Visibility.Visible;
         }
 
         private async void BtnBiblioteca_Click(
             object sender, RoutedEventArgs e)
         {
-            ShowPage("Biblioteca");
+            ocultarPantallas();
+            PageBiblioteca.Visibility = Visibility.Visible;
 
-            // Se recarga cada vez que se abre la página, para que esté al día
             await CargarBibliotecaAsync();
         }
 
         private async void BtnEstadisticas_Click(
             object sender, RoutedEventArgs e)
         {
-            ShowPage("Estadisticas");
+            ocultarPantallas();
+            PageEstadisticas.Visibility = Visibility.Visible;
 
-            // Se recalculan cada vez que se abre la página, para que estén al día
             await CargarEstadisticasAsync();
         }
 
@@ -170,7 +129,7 @@ namespace VistaPreliminar
             }
         }
 
-        // Carga el catálogo completo (/juegos) y lo muestra en la página Catálogo
+
         private async Task CargarCatalogoAsync()
         {
             CatalogoEstado.Text = "Cargando catálogo...";
@@ -182,7 +141,7 @@ namespace VistaPreliminar
 
                 juegos = juegos.OrderBy(j => j.Titulo).ToList();
 
-                // Se guarda para usarlo en Mi biblioteca (lista de juegos al añadir)
+
                 _catalogo = juegos;
 
                 ListaJuegos.ItemsSource = juegos;
@@ -209,7 +168,6 @@ namespace VistaPreliminar
             }
         }
 
-        // Calcula las estadísticas a partir de la biblioteca del usuario (/usuarios/{uid}/biblioteca)
         private async Task CargarEstadisticasAsync()
         {
             EstadisticasEstado.Text = "Cargando estadísticas...";
@@ -245,7 +203,7 @@ namespace VistaPreliminar
             }
         }
 
-        // Sesión caducada: volver a la ventana de acceso
+
         private void VolverAlLogin()
         {
             LoginWindow login = new LoginWindow();

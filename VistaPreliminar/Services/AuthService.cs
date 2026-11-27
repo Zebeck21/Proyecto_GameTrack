@@ -14,7 +14,7 @@ namespace VistaPreliminar.Services
         private const string MensajeSinConexion =
             "No se pudo conectar con el servidor. Revisa tu conexión a internet.";
 
-        // Inicia sesión con correo y contraseña. Si falla, lanza una Exception con un mensaje legible.
+
         public static async Task LoginAsync(string email, string password)
         {
             string url = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="
@@ -48,7 +48,7 @@ namespace VistaPreliminar.Services
             Session.Expira = DateTime.UtcNow.AddSeconds(segundos);
         }
 
-        // Pide un idToken nuevo con el refreshToken. Devuelve false si hay que volver a iniciar sesión.
+
         public static async Task<bool> RenovarAsync()
         {
             if (string.IsNullOrEmpty(Session.RefreshToken))
