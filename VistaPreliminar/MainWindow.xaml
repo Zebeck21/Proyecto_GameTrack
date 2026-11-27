@@ -407,6 +407,9 @@
                             </ItemsControl.ItemTemplate>
 
                         </ItemsControl>
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
                     </StackPanel>
                 </ScrollViewer>
